@@ -34,20 +34,20 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap');
 
         :root {
-            --bg: #050b16;
-            --bg-soft: #0b1220;
-            --panel: rgba(10, 15, 24, 0.75);
-            --panel-strong: rgba(15, 23, 36, 0.96);
-            --border: rgba(148, 163, 184, 0.16);
-            --text: #e5eef9;
-            --muted: #a9b7c8;
-            --cyan: #52d4ff;
-            --cyan-strong: #1cc7ff;
-            --emerald: #67f0b2;
-            --violet: #9d8cff;
-            --amber: #f8d483;
-            --shadow-cyan: rgba(82, 212, 255, 0.34);
-            --shadow-emerald: rgba(103, 240, 178, 0.25);
+            --bg: #050b13;
+            --bg-soft: #0b1420;
+            --panel: rgba(12, 17, 24, 0.76);
+            --panel-strong: rgba(16, 22, 31, 0.96);
+            --border: rgba(148, 163, 184, 0.14);
+            --text: #edf5ff;
+            --muted: #a7b7c9;
+            --cyan: #7ad8ff;
+            --cyan-strong: #3cc2ff;
+            --emerald: #8ef0c7;
+            --violet: #a592ff;
+            --amber: #f5d38d;
+            --shadow-cyan: rgba(122, 216, 255, 0.24);
+            --shadow-emerald: rgba(142, 240, 199, 0.18);
         }
 
         html {
@@ -55,13 +55,36 @@
         }
 
         body {
+            position: relative;
             background:
-                radial-gradient(circle at top left, rgba(82, 212, 255, 0.18), transparent 28%),
-                radial-gradient(circle at top right, rgba(103, 240, 178, 0.12), transparent 30%),
-                var(--bg);
-            scrollbar-color: rgba(82, 212, 255, 0.65) rgba(15, 23, 36, 0.8);
+                radial-gradient(circle at top left, rgba(122, 216, 255, 0.17), transparent 26%),
+                radial-gradient(circle at top right, rgba(165, 146, 255, 0.14), transparent 32%),
+                linear-gradient(180deg, #040910 0%, #070d17 30%, #050b13 100%);
+            scrollbar-color: rgba(122, 216, 255, 0.7) rgba(15, 23, 36, 0.9);
             font-family: 'Inter', sans-serif;
             color: var(--text);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: radial-gradient(circle at center, rgba(0,0,0,0.9), transparent 90%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 55%, rgba(1, 5, 11, 0.56) 100%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         ::-webkit-scrollbar {
@@ -95,25 +118,26 @@
         }
 
         .glass-panel {
-            background: rgba(11, 15, 25, 0.75);
+            background: rgba(10, 14, 22, 0.8);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 18px 50px rgba(2, 6, 23, 0.35);
+            box-shadow: 0 24px 60px rgba(2, 6, 23, 0.38), inset 0 1px 0 rgba(255,255,255,0.04);
         }
 
         .glass-card {
-            background: rgba(17, 24, 39, 0.72);
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.84), rgba(12, 18, 28, 0.78));
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 15px 30px -25px rgba(122, 216, 255, 0.3);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .glass-card:hover {
-            border-color: rgba(82, 212, 255, 0.35);
+            border-color: rgba(122, 216, 255, 0.32);
             transform: translateY(-2px);
-            box-shadow: 0 16px 30px -18px rgba(82, 212, 255, 0.25);
+            box-shadow: 0 18px 30px -20px rgba(122, 216, 255, 0.25), inset 0 1px 0 rgba(255,255,255,0.05);
         }
 
         .glass-card, .glass-panel, .case-item {
@@ -127,13 +151,13 @@
             padding: 0.52rem 0.9rem;
             border-radius: 999px;
             border: 1px solid rgba(148, 163, 184, 0.18);
-            background: linear-gradient(180deg, rgba(15,23,36,0.9), rgba(9,14,22,0.72));
+            background: linear-gradient(180deg, rgba(15,23,36,0.92), rgba(9,14,22,0.78));
             color: #d7e6f7;
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.09em;
             text-transform: uppercase;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 22px -18px rgba(82, 212, 255, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 22px -18px rgba(122, 216, 255, 0.38);
         }
 
         .hero-badges {
@@ -148,9 +172,9 @@
             position: relative;
             padding: 1.2rem clamp(0.5rem, 2vw, 1.5rem);
             border-radius: 32px;
-            background: linear-gradient(180deg, rgba(11, 24, 31, 0.38), rgba(8, 17, 24, 0.2));
-            border: 1px solid rgba(148, 163, 184, 0.1);
-            box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.8);
+            background: linear-gradient(180deg, rgba(13, 20, 29, 0.72), rgba(8, 15, 23, 0.32));
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            box-shadow: 0 24px 70px -36px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.04);
         }
 
         .hero-shell::before {
@@ -158,7 +182,16 @@
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background: radial-gradient(circle at top center, rgba(82, 212, 255, 0.12), transparent 46%);
+            background: radial-gradient(circle at top center, rgba(122, 216, 255, 0.14), transparent 46%);
+            pointer-events: none;
+        }
+
+        .hero-shell::after {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            border-radius: 31px;
+            border: 1px solid rgba(122, 216, 255, 0.08);
             pointer-events: none;
         }
 
@@ -185,8 +218,8 @@
             width: 2.5rem;
             height: 2.5rem;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(82, 212, 255, 1) 0%, rgba(103, 240, 178, 1) 55%, rgba(157, 140, 255, 1) 100%);
-            box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 18px 26px -16px rgba(82, 212, 255, 0.9);
+            background: linear-gradient(135deg, rgba(122, 216, 255, 1) 0%, rgba(165, 146, 255, 1) 52%, rgba(142, 240, 199, 1) 100%);
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 18px 26px -16px rgba(122, 216, 255, 0.9);
             animation: pulseGlow 2.8s infinite ease-in-out;
             display: grid;
             place-items: center;
@@ -288,12 +321,12 @@
         }
 
         .header-cta {
-            box-shadow: 0 18px 26px -18px rgba(82, 212, 255, 0.8), inset 0 1px 0 rgba(255,255,255,0.18);
+            box-shadow: 0 18px 26px -18px rgba(122, 216, 255, 0.8), inset 0 1px 0 rgba(255,255,255,0.2);
         }
 
         .header-cta:hover {
             transform: translateY(-1px);
-            box-shadow: 0 20px 28px -16px rgba(82, 212, 255, 0.82), inset 0 1px 0 rgba(255,255,255,0.2);
+            box-shadow: 0 20px 30px -16px rgba(122, 216, 255, 0.82), inset 0 1px 0 rgba(255,255,255,0.22);
         }
 
         .hero-title {
@@ -320,6 +353,136 @@
         .reveal.is-visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            html, body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            header .h-20 {
+                height: 4.25rem;
+            }
+
+            .brand-lockup {
+                gap: 0.65rem;
+                max-width: 13rem;
+                padding: 0.42rem 0.65rem 0.42rem 0.42rem;
+                border-radius: 13px;
+            }
+
+            .brand-mark {
+                width: 2rem;
+                height: 2rem;
+                min-width: 2rem;
+                border-radius: 11px;
+            }
+
+            .brand-name {
+                font-size: 0.58rem;
+                letter-spacing: 0.13em;
+                white-space: nowrap;
+            }
+
+            .brand-role {
+                font-size: 0.46rem;
+                letter-spacing: 0.11em;
+                white-space: nowrap;
+            }
+
+            #hero {
+                min-height: auto;
+                padding-top: 6.7rem;
+                padding-bottom: 4.5rem;
+            }
+
+            .hero-shell {
+                width: 100%;
+                padding: 0.9rem 0.65rem 1.15rem;
+                border-radius: 20px;
+            }
+
+            #hero .inline-flex.items-center.gap-2 {
+                width: 100%;
+                max-width: 22rem;
+                justify-content: flex-start;
+                text-align: left;
+                line-height: 1.45;
+                margin-left: auto;
+                margin-right: auto;
+                padding: 0.65rem 0.8rem;
+            }
+
+            .hero-badges {
+                gap: 0.4rem;
+                margin-bottom: 1.15rem;
+            }
+
+            .chip-pill {
+                min-height: 1.9rem;
+                padding: 0.38rem 0.58rem;
+                font-size: 0.52rem;
+                letter-spacing: 0.06em;
+            }
+
+            .hero-title {
+                max-width: 21rem;
+                margin-left: auto;
+                margin-right: auto;
+                font-size: clamp(2.1rem, 10.5vw, 2.8rem);
+                line-height: 1.02;
+                letter-spacing: -0.055em;
+            }
+
+            #hero h1 br {
+                display: inline;
+            }
+
+            #hero p.text-sm {
+                max-width: 21rem;
+                font-size: 0.86rem;
+                line-height: 1.65;
+            }
+
+            #hero .grid.grid-cols-2 {
+                gap: 0.55rem;
+            }
+
+            #hero .grid.grid-cols-2 > div {
+                min-width: 0;
+                padding: 0.85rem 0.45rem;
+            }
+
+            #hero .grid.grid-cols-2 p.text-xl,
+            #hero .grid.grid-cols-2 p.sm\:text-2xl {
+                font-size: 1.05rem;
+                line-height: 1.2;
+            }
+
+            #hero .grid.grid-cols-2 p.uppercase {
+                min-height: 1.8rem;
+                display: flex;
+                align-items: end;
+                justify-content: center;
+                line-height: 1.35;
+            }
+
+            #mobileMenu {
+                max-height: calc(100vh - 4.25rem);
+                overflow-y: auto;
+            }
+
+            .case-item,
+            .glass-card {
+                min-width: 0;
+            }
+
+            .chat-widget,
+            #chatWidgetShell,
+            #chatToggleBtn {
+                display: none !important;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -584,18 +747,18 @@
             </div>
 
             <!-- Contact / Social Links -->
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 pt-4 border-t border-slate-800/80 max-w-xl mx-auto text-slate-400 text-[11px] sm:text-xs">
-                <a href="mailto:shyamvegi16@gmail.com" class="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-dark-900/60 px-3 py-1.5 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
-                    <i data-lucide="mail" class="w-3.5 h-3.5 text-cyan-400"></i> Email
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-4 border-t border-slate-800/80 max-w-xl mx-auto text-slate-400 text-[11px] sm:text-xs">
+                <a href="mailto:shyamvegi16@gmail.com" aria-label="Email Shyam Vegi" title="Email" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-700/80 bg-dark-900/60 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
+                    <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/shyam-vegi/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-dark-900/60 px-3 py-1.5 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
-                    <i class="fa-brands fa-linkedin text-cyan-400"></i> LinkedIn
+                <a href="https://www.linkedin.com/in/shyam-vegi/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-700/80 bg-dark-900/60 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
+                    <i class="fa-brands fa-linkedin text-cyan-400"></i>
                 </a>
-                <a href="https://github.com/shyamvegi" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-dark-900/60 px-3 py-1.5 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
-                    <i class="fa-brands fa-github text-cyan-400"></i> GitHub
+                <a href="https://github.com/shyamvegi" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-700/80 bg-dark-900/60 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
+                    <i class="fa-brands fa-github text-cyan-400"></i>
                 </a>
-                <a href="#projects" class="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-dark-900/60 px-3 py-1.5 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
-                    <i class="fa-solid fa-diagram-project text-cyan-400"></i> Projects
+                <a href="#projects" aria-label="View projects" title="Projects" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-700/80 bg-dark-900/60 hover:border-cyan-500/60 hover:text-cyan-400 transition-colors focus-ring">
+                    <i class="fa-solid fa-diagram-project text-cyan-400"></i>
                 </a>
             </div>
 
@@ -1051,54 +1214,87 @@
 
     <!-- 7. CONTACT SECTION -->
     <section id="contact" class="py-20 sm:py-24 border-t border-slate-800/80 bg-dark-950">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-700/80 shadow-2xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel p-6 sm:p-8 lg:p-10 rounded-3xl border border-slate-700/80 shadow-2xl">
+                <div class="grid lg:grid-cols-[0.9fr_1.4fr] gap-8 lg:gap-10 items-start">
 
-                <div class="text-center mb-8">
-                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Direct Communication</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Let’s build something useful, scalable, and worth shipping</h2>
-                    <p class="mt-2 text-slate-300 text-xs sm:text-sm">For software roles, product builds, AI initiatives, or engineering partnerships, reach out directly at <strong class="text-cyan-400">shyamvegi16@gmail.com</strong>.</p>
-                </div>
-
-                <form id="leadCaptureForm" onsubmit="handleFormSubmit(event)" class="space-y-4 sm:space-y-5">
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-6">
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Your Name *</label>
-                            <input type="text" id="leadName" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm">
+                            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Direct Communication</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Let’s build something useful, scalable, and worth shipping</h2>
+                            <p class="mt-3 text-slate-300 text-xs sm:text-sm leading-relaxed">For software roles, product builds, AI initiatives, or engineering partnerships, I’d be happy to connect.</p>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Work Email *</label>
-                            <input type="email" id="leadEmail" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm">
+
+                        <div class="flex flex-wrap gap-3 sm:gap-4">
+                            <a href="mailto:shyamvegi16@gmail.com" aria-label="Email Shyam Vegi" title="Email" class="inline-flex items-center justify-center w-14 h-14 rounded-2xl border border-slate-800 bg-dark-900/70 hover:border-cyan-500/50 hover:bg-dark-900 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center border border-cyan-500/20">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/shyam-vegi/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn" class="inline-flex items-center justify-center w-14 h-14 rounded-2xl border border-slate-800 bg-dark-900/70 hover:border-cyan-500/50 hover:bg-dark-900 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center border border-cyan-500/20">
+                                    <i class="fa-brands fa-linkedin text-sm"></i>
+                                </div>
+                            </a>
+
+                            <a href="https://github.com/shyamvegi" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub" class="inline-flex items-center justify-center w-14 h-14 rounded-2xl border border-slate-800 bg-dark-900/70 hover:border-cyan-500/50 hover:bg-dark-900 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+                                    <i class="fa-brands fa-github text-sm"></i>
+                                </div>
+                            </a>
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Objective / Interest *</label>
-                        <select id="leadIntent" required class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-400 text-sm">
-                            <option value="Full-Time Engineering Role">Hire me for a full-time engineering role</option>
-                            <option value="Custom MVP / Full-Stack Project">Build a custom product / MVP</option>
-                            <option value="Microservices & Backend Architecture">Backend architecture or microservices</option>
-                            <option value="Agentic AI & RAG Setup">AI automation / agentic workflow / RAG</option>
-                            <option value="General Technical Consultation">General strategy or technical consultation</option>
-                        </select>
+                    <div class="rounded-2xl border border-slate-800 bg-dark-950/70 p-4 sm:p-5">
+                        <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                            <div>
+                                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Availability</div>
+                                <div class="mt-1 text-sm font-semibold text-white">Open for product, AI, and engineering opportunities</div>
+                            </div>
+                            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300 uppercase tracking-widest">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Available
+                            </span>
+                        </div>
+
+                        <form id="leadCaptureForm" onsubmit="handleFormSubmit(event)" class="space-y-4 sm:space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-[0.18em] mb-2">Your Name *</label>
+                                    <input type="text" id="leadName" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm shadow-inner shadow-black/20">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-[0.18em] mb-2">Work Email *</label>
+                                    <input type="email" id="leadEmail" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm shadow-inner shadow-black/20">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-[0.18em] mb-2">Objective / Interest *</label>
+                                <select id="leadIntent" required class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-800 text-white focus:outline-none focus:border-cyan-400 text-sm shadow-inner shadow-black/20">
+                                    <option value="Full-Time Engineering Role">Full-time engineering role</option>
+                                    <option value="Product / MVP Build">Product / MVP build</option>
+                                    <option value="AI Automation / Workflow Project">AI automation / workflow project</option>
+                                    <option value="Backend / Architecture / Systems Work">Backend / architecture / systems work</option>
+                                    <option value="Technical Consulting / Contract Engagement">Technical consulting / contract engagement</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-[0.18em] mb-2">Message & Details *</label>
+                                <textarea id="leadMessage" rows="4" required placeholder="Briefly describe the role, timeline, or scope of your project..." class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm shadow-inner shadow-black/20 resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-dark-950 font-bold transition-all shadow-lg shadow-cyan-500/20 text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Send Message to Shyam
+                            </button>
+                        </form>
+
+                        <div id="formSuccessMessage" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-center text-xs font-semibold">
+                            &check; Inquiry prepared! Opening your mail application...
+                        </div>
                     </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Message & Details *</label>
-                        <textarea id="leadMessage" rows="4" required placeholder="Briefly describe the role, timeline, or scope of your project..." class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-dark-950 font-bold transition-all shadow-md text-sm flex items-center justify-center gap-2">
-                        <i data-lucide="send" class="w-4 h-4"></i> Send Message to Shyam
-                    </button>
-                </form>
-
-                <!-- Success Box -->
-                <div id="formSuccessMessage" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-center text-xs font-semibold">
-                    &check; Inquiry prepared! Opening your mail application...
                 </div>
-
             </div>
         </div>
     </section>
@@ -1108,30 +1304,20 @@
         <p>&copy; 2026 Shyam Vegi. Software Engineer | Product Builder | AI Workflow Consultant.</p>
     </footer>
 
-    <!-- FREE CHATBOT -->
-    <div class="chat-widget">
-        <div id="chatWidgetShell" class="chat-shell glass-panel">
-            <div class="chat-header">
-                <div class="chat-header-title">
-                    <span class="chat-badge"></span>
-                    Ask Shyam
-                </div>
-                <button id="chatCloseBtn" type="button" class="chat-close" aria-label="Close chat">×</button>
-            </div>
-            <div id="chatMessages" class="chat-messages" aria-live="polite">
-                <div class="chat-message bot">Hi! I build backend systems, AI products, and platform experiences. Ask about my work, stack, or how I could help.</div>
-            </div>
-            <div class="chat-form">
-                <input id="chatInput" type="text" placeholder="Ask about projects, AI, backend..." aria-label="Type a message" />
-                <button id="chatSendBtn" type="button">Send</button>
-            </div>
-        </div>
-
-        <button id="chatToggleBtn" type="button" class="px-5 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 text-dark-950 font-bold text-xs shadow-2xl flex items-center gap-2 hover:from-cyan-400 hover:to-emerald-400 transition-all">
-            <span class="w-2 h-2 rounded-full bg-dark-950 animate-pulse"></span>
-            Ask Shyam
-        </button>
-    </div>
+    <!-- Tawk.to live chat for visitor messaging and tracking -->
+    <!-- Start of Tawk.to Script -->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/6b12f8454731ff3cf9c43b23/1k911jl0e';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+    <!-- End of Tawk.to Script -->
 
     <!-- SCRIPTS -->
     <script>
@@ -1153,8 +1339,8 @@
             }
         }
 
-        function handleFormSubmit(e) {
-            e.preventDefault();
+        function handleFormSubmit(event) {
+            event.preventDefault();
 
             const name = document.getElementById('leadName').value.trim();
             const email = document.getElementById('leadEmail').value.trim();
@@ -1179,83 +1365,11 @@
             }, 700);
         }
 
-        const chatToggleBtn = document.getElementById('chatToggleBtn');
-        const chatWidgetShell = document.getElementById('chatWidgetShell');
-        const chatCloseBtn = document.getElementById('chatCloseBtn');
-        const chatInput = document.getElementById('chatInput');
-        const chatSendBtn = document.getElementById('chatSendBtn');
-        const chatMessages = document.getElementById('chatMessages');
-
-        function addChatMessage(text, isUser = false) {
-            const message = document.createElement('div');
-            message.className = `chat-message ${isUser ? 'user' : 'bot'}`;
-            message.textContent = text;
-            chatMessages.appendChild(message);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function chatbotReply(message) {
-            const value = message.toLowerCase();
-            let response = 'I help with backend systems, platform engineering, AI products, and technical strategy. If you want, I can help with a product build, AI workflow, or engineering role.';
-
-            if (value.includes('resume') || value.includes('cv')) {
-                response = 'You can view my resume here: https://drive.google.com/file/d/1pgn3li-CezAY1te_l_pVIiK3oa__YHMu/view?usp=drive_link';
-            } else if (value.includes('stack') || value.includes('tech') || value.includes('skill')) {
-                response = 'My stack spans backend systems, cloud infrastructure, secure APIs, AI tooling, and product engineering with Java, Python, Node.js, React, AWS, Azure, and Kubernetes.';
-            } else if (value.includes('ai') || value.includes('agent') || value.includes('rag')) {
-                response = 'I work on AI automation, agent workflows, RAG pipelines, and product-facing AI features that connect real business workflows to practical systems.';
-            } else if (value.includes('hire') || value.includes('role') || value.includes('work')) {
-                response = 'I am open to full-time, contract, remote, or onsite engineering opportunities. You can contact me directly through the form below or via email.';
-            } else if (value.includes('project') || value.includes('case')) {
-                response = 'My case studies include security platforms, enterprise AI systems, digital commerce experiences, and trust-driven verification workflows.';
-            } else if (value.includes('hello') || value.includes('hi')) {
-                response = 'Hello! I build engineering-first products and AI systems. Ask me about my work, experience, or what I can help build.';
-            }
-
-            addChatMessage(response, false);
-        }
-
-        function toggleChat() {
-            chatWidgetShell.classList.toggle('open');
-        }
-
-        if (chatToggleBtn) {
-            chatToggleBtn.addEventListener('click', toggleChat);
-        }
-
-        if (chatCloseBtn) {
-            chatCloseBtn.addEventListener('click', () => chatWidgetShell.classList.remove('open'));
-        }
-
-        function handleChatSubmit() {
-            const value = chatInput.value.trim();
-            if (!value) return;
-            addChatMessage(value, true);
-            chatInput.value = '';
-            setTimeout(() => chatbotReply(value), 250);
-        }
-
-        if (chatSendBtn) {
-            chatSendBtn.addEventListener('click', handleChatSubmit);
-        }
-
-        if (chatInput) {
-            chatInput.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter') {
-                    handleChatSubmit();
-                }
-            });
-        }
-
         document.addEventListener('click', function (event) {
             const menu = document.getElementById('mobileMenu');
             const menuBtn = document.getElementById('mobileMenuBtn');
-            if (!menu || !menuBtn) return;
 
-            const clickedInsideMenu = menu.contains(event.target);
-            const clickedButton = menuBtn.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedButton && !menu.classList.contains('hidden')) {
+            if (menu && menuBtn && !menu.contains(event.target) && !menuBtn.contains(event.target) && !menu.classList.contains('hidden')) {
                 menu.classList.add('hidden');
                 menuBtn.setAttribute('aria-expanded', 'false');
             }
@@ -1284,9 +1398,7 @@
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
             });
         }, { threshold: 0.12 });
 
